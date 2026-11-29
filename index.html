@@ -325,6 +325,21 @@ table.prec tr.off td:nth-last-child(-n+2){opacity:1}
   .item .nm{grid-column:1/-1}
 }
 
+/* ===== COMISSÕES: anular ===== */
+tr.anulada td{color:var(--dim)}
+tr.anulada td.com-acts{color:var(--text)}
+tr.anulada .chip{text-decoration:line-through;background:var(--panel2);color:var(--dim)}
+.tag-anul{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--red-bg);color:var(--red);margin-left:6px;vertical-align:middle}
+.com-acts{text-align:right;white-space:nowrap;width:170px}
+.com-acts .btn{margin-left:6px}
+/* ===== FOTO NA PRECIFICAÇÃO ===== */
+.ph-btn{position:relative;display:block;border-radius:8px}
+.ph-btn .pen{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:12px;border:2px solid var(--panel);box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .15s}
+.ph-btn:hover .pen{transform:scale(1.15)}
+.ph-btn:hover .thumb{outline:2px solid #fff}
+.photo-prev{background:#fff;border-radius:14px;aspect-ratio:1/1;max-height:280px;margin:0 auto;overflow:hidden;display:grid;place-items:center}
+.photo-prev img{width:100%;height:100%;object-fit:cover}
+
 /* ===== COTAÇÃO ===== */
 .up-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .up{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--panel2);transition:.12s}
@@ -409,7 +424,10 @@ table.prec tr.off td:nth-last-child(-n+2){opacity:1}
   table.ledger td:nth-child(3){grid-area:cl;font-size:12px;color:var(--muted)}
   table.ledger td:nth-child(3)::before{content:"· "}
   table.ledger td:nth-child(4){grid-area:v}
-  table.ledger td:nth-child(5){grid-area:x}
+  table.ledger td:nth-child(5){grid-area:x;width:auto}
+  table.ledger tr{grid-template-areas:"p p v" "dt cl cl" "x x x"!important;grid-template-columns:auto 1fr auto!important}
+  table.ledger .com-acts{text-align:left;padding-top:6px}
+  table.ledger .com-acts .btn{margin:0 6px 0 0}
   /* catálogo em 2 colunas */
   .vitrine{grid-template-columns:1fr 1fr;gap:10px}
   .pc{border-radius:14px}
@@ -794,48 +812,62 @@ function renderComissoes(){
   if(!USER.admin)comEmp=USER.nome; // funcionário só vê a própria conta
   const all=store.get('comissoes',[]);
   const month=all.filter(c=>c.data.slice(0,7)===comMonth);
-  const tot=e=>month.filter(c=>c.func===e).reduce((s,c)=>s+c.valor,0);
+  const ativos=l=>l.filter(c=>!c.anulada);
+  const tot=e=>ativos(month.filter(c=>c.func===e)).reduce((s,c)=>s+c.valor,0);
   const rows=month.filter(c=>c.func===comEmp).sort((a,b)=>a.data.localeCompare(b.data));
   const [y,m]=comMonth.split('-').map(Number);
   const mName=cap(new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}));
   const saldo=tot(comEmp);
+  const nAnul=rows.filter(c=>c.anulada).length;
   const shown=USER.admin?EMPS:[USER.nome];
   $('#main').innerHTML=`
-  <div class="head"><div><h1>${USER.admin?'Comissões':'Minhas comissões'}</h1><p>${USER.admin?'Conta corrente mensal por funcionário — lançamentos manuais.':'Seu extrato de comissões do mês.'}</p></div>
+  <div class="head"><div><h1>${USER.admin?'Comissões':'Minhas comissões'}</h1><p>${USER.admin?'Conta corrente mensal por funcionário. Lance, anule ou exclua comissões.':'Seu extrato de comissões do mês.'}</p></div>
     <div class="row">
       <button class="icon-btn" id="mPrev">‹</button>
       <div style="font-weight:700;min-width:150px;text-align:center">${mName}</div>
       <button class="icon-btn" id="mNext">›</button>
-      ${USER.admin?'<button class="btn primary" id="addCom">+ Lançar comissão</button>':''}
+      ${USER.admin?'<button class="btn primary" id="addCom">+ Adicionar comissão</button>':''}
     </div></div>
   <div class="emp-cards" ${shown.length===1?'style="grid-template-columns:1fr"':''}>
     ${shown.map(e=>{const t=tot(e);return `<button class="emp ${e===comEmp?'on':''}" data-e="${e}">
-      <div class="av">${initials(e)}</div><div><b>${e}</b><small>${month.filter(c=>c.func===e).length} lançamento(s)</small></div>
+      <div class="av">${initials(e)}</div><div><b>${e}</b><small>${ativos(month.filter(c=>c.func===e)).length} lançamento(s)</small></div>
       <div class="tot"><small>A receber no mês</small><b class="${t<0?'neg':'pos'}">${brl(t)}</b></div></button>`}).join('')}
   </div>
   <div class="card">
     <h3>Extrato — ${comEmp}</h3>
-    ${rows.length?`<table class="ledger"><thead><tr><th>Data</th><th>Produto</th><th>Cliente</th><th class="money">Valor</th>${USER.admin?'<th></th>':''}</tr></thead><tbody>
-      ${rows.map(c=>`<tr><td>${fmtDate(c.data)}</td><td>${esc(c.produto)}${c.obs?`<div style="color:var(--dim);font-size:12px;margin-top:2px">${esc(c.obs)}</div>`:''}</td><td>${esc(c.cliente)}</td>
-      <td class="money"><span class="chip ${c.valor<0?'neg':'pos'}">${c.valor<0?'−':'+'} ${brl(Math.abs(c.valor))}</span></td>
-      ${USER.admin?`<td style="width:40px"><button class="del" data-id="${c.id}" title="Excluir lançamento">✕</button></td>`:''}</tr>`).join('')}
+    ${rows.length?`<table class="ledger"><thead><tr><th>Data</th><th>Produto</th><th>Cliente</th><th class="money">Valor</th>${USER.admin?'<th style="text-align:right">Ações</th>':''}</tr></thead><tbody>
+      ${rows.map(c=>`<tr class="${c.anulada?'anulada':''}"><td>${fmtDate(c.data)}</td><td>${esc(c.produto)}${c.anulada?' <span class="tag-anul">Anulada</span>':''}${c.obs||c.motivo?`<div style="color:var(--dim);font-size:12px;margin-top:2px">${esc([c.obs,c.anulada&&c.motivo?'Motivo da anulação: '+c.motivo:''].filter(Boolean).join(' · '))}</div>`:''}</td><td>${esc(c.cliente)}</td>
+      <td class="money"><span class="chip ${c.anulada?'':c.valor<0?'neg':'pos'}">${c.valor<0?'−':'+'} ${brl(Math.abs(c.valor))}</span></td>
+      ${USER.admin?`<td class="com-acts"><button class="btn sm" data-anul="${c.id}">${c.anulada?'Reativar':'Anular'}</button><button class="btn sm danger" data-del="${c.id}">Excluir</button></td>`:''}</tr>`).join('')}
       </tbody></table>
-      <div class="ledger-foot"><span style="color:var(--muted)">Saldo a receber em ${mName}</span><b class="${saldo<0?'neg':'pos'}">${saldo<0?'':'+ '}${brl(saldo)}</b></div>`
-    :`<div class="empty">Nenhum lançamento para ${comEmp} neste mês.${USER.admin?'<br><br><button class="btn" id="addCom2">+ Lançar primeira comissão</button>':''}</div>`}
+      <div class="ledger-foot"><span style="color:var(--muted)">Saldo a receber em ${mName}${nAnul?` <small>(${nAnul} anulada${nAnul>1?'s':''} fora do total)</small>`:''}</span><b class="${saldo<0?'neg':'pos'}">${saldo<0?'':'+ '}${brl(saldo)}</b></div>`
+    :`<div class="empty">Nenhum lançamento para ${comEmp} neste mês.${USER.admin?'<br><br><button class="btn" id="addCom2">+ Adicionar comissão</button>':''}</div>`}
   </div>`;
   const shift=n=>{const d=new Date(y,m-1+n,1);comMonth=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;renderComissoes()};
   $('#mPrev').onclick=()=>shift(-1);$('#mNext').onclick=()=>shift(1);
   $$('.emp').forEach(b=>b.onclick=()=>{comEmp=b.dataset.e;renderComissoes()});
   $('#addCom')&&($('#addCom').onclick=()=>comModal());
   $('#addCom2')&&($('#addCom2').onclick=()=>comModal());
-  $$('.del').forEach(b=>b.onclick=()=>{if(confirm('Excluir este lançamento?')){store.set('comissoes',store.get('comissoes',[]).filter(c=>c.id!==b.dataset.id));renderComissoes();toast('Lançamento excluído')}});
+  const upd=(id,patch)=>{const l=store.get('comissoes',[]);const c=l.find(x=>x.id===id);if(c){Object.assign(c,patch);store.set('comissoes',l)}return c};
+  $$('[data-anul]').forEach(b=>b.onclick=()=>{
+    const c=store.get('comissoes',[]).find(x=>x.id===b.dataset.anul);
+    if(c.anulada){upd(c.id,{anulada:false,motivo:'',anuladaEm:null});renderComissoes();toast('Comissão reativada');return}
+    const motivo=prompt(`Anular a comissão de ${brl(Math.abs(c.valor))} (${c.produto})?\n\nEla continua no extrato, riscada, mas sai do total.\nMotivo (opcional):`,'');
+    if(motivo===null)return;
+    upd(c.id,{anulada:true,motivo:motivo.trim(),anuladaEm:Date.now()});renderComissoes();toast('Comissão anulada');
+  });
+  $$('[data-del]').forEach(b=>b.onclick=()=>{
+    const c=store.get('comissoes',[]).find(x=>x.id===b.dataset.del);
+    if(confirm(`Excluir definitivamente a comissão de ${brl(Math.abs(c.valor))} (${c.produto})?\n\nIsso não pode ser desfeito. Para manter o registro, use "Anular".`)){
+      store.set('comissoes',store.get('comissoes',[]).filter(x=>x.id!==c.id));renderComissoes();toast('Comissão excluída')}
+  });
 }
 function comModal(pre={}){
   const st={func:pre.func||comEmp,tipo:'credito'};
   const today=isoDate(new Date());
   const defDate=today.slice(0,7)===comMonth?today:comMonth+'-01';
   modal(`
-    <h2>Lançar comissão</h2>
+    <h2>Adicionar comissão</h2>
     <div class="fields">
       <div><label>Funcionário</label><div class="pick" id="cFunc">${EMPS.map(e=>`<button data-v="${e}" class="${e===st.func?'on':''}">${e}</button>`).join('')}</div></div>
       <div><label>Tipo</label><div class="pick" id="cTipo"><button data-v="credito" class="on">+ Crédito (comissão)</button><button data-v="debito">− Débito (estorno/adiant.)</button></div></div>
@@ -847,7 +879,7 @@ function comModal(pre={}){
       <div><label>Cliente</label><input id="cCli" value="${esc(pre.cliente)}" placeholder="Nome do cliente"></div>
       <div><label>Observação</label><input id="cObs" placeholder="Opcional"></div>
     </div>
-    <div class="actions"><button class="btn" id="cCancel">Cancelar</button><button class="btn primary" id="cSave">Lançar</button></div>`,(m,close)=>{
+    <div class="actions"><button class="btn" id="cCancel">Cancelar</button><button class="btn primary" id="cSave">Adicionar</button></div>`,(m,close)=>{
     moneyInput($('#cVal',m));
     const bindPick=(id,key)=>$$(`#${id} button`,m).forEach(b=>b.onclick=()=>{st[key]=b.dataset.v;$$(`#${id} button`,m).forEach(x=>x.classList.toggle('on',x===b))});
     bindPick('cFunc','func');bindPick('cTipo','tipo');
@@ -985,7 +1017,7 @@ function renderPrecificacao(){
     const list=catalog().filter(p=>(precCat==='Todos'||p.cat===precCat)&&(!q||q.split(/\s+/).every(w=>(label(p)+' '+p.cat+' '+p.cores).toLowerCase().includes(w))));
     $('#precBody').innerHTML=list.length?list.map(p=>`
       <tr data-id="${p.id}" class="${p.ativo?'':'off'}">
-        <td style="width:64px">${imgTag(p,'thumb')}</td>
+        <td style="width:64px"><button class="ph-btn" title="Trocar foto do catálogo">${imgTag(p,'thumb')}<span class="pen">✎</span></button></td>
         <td><b>${esc(label(p))}</b><div style="color:var(--dim);font-size:12px">${esc(p.cat)}${p.condicao?' · '+esc(p.condicao):''}${p.cores?' · '+esc(p.cores):''}</div></td>
         <td class="money" style="width:150px"><input class="pp" data-f="valor" placeholder="R$ 0,00"></td>
         <td class="money" style="width:150px"><input class="pp" data-f="valorCartao" placeholder="—"></td>
@@ -1003,6 +1035,7 @@ function renderPrecificacao(){
       });
       $('.mini-sw',tr).onclick=()=>{const np=updateProd(id,{ativo:!p.ativo});toast(np.ativo?`${label(np)} ativado`:`${label(np)} inativado — some do catálogo`);renderPrecificacao()};
       $('.ed',tr).onclick=()=>prodModal(p);
+      $('.ph-btn',tr).onclick=()=>photoModal(p);
       $('.rm',tr).onclick=()=>{if(confirm(`Excluir "${label(p)}" definitivamente?\n\nDica: se for só tirar de venda por um tempo, use "Ativo" para inativar.`)){saveCatalog(catalog().filter(x=>x.id!==id));renderPrecificacao();toast('Produto excluído')}};
     });
   };
@@ -1010,6 +1043,26 @@ function renderPrecificacao(){
   $('#precQ').oninput=e=>{precQ=e.target.value;paint()};
   $('#newProd').onclick=()=>prodModal({cat:precCat==='Todos'?'iPhone':precCat,condicao:'Novo/Lacrado',ativo:true});
   paint();
+}
+/* Lápis na foto: troca só a foto do produto (vale para Catálogo, Vendas e Cotação) */
+function photoModal(p){
+  let foto=p.foto||'';
+  modal(`
+    <h2>Foto — ${esc(label(p))}</h2>
+    <div class="photo-prev"><img id="phImg" src="${esc(fotoDe(p)||PHONE_SVG)}" onerror="this.src='${PHONE_SVG}'"></div>
+    <div class="fields" style="margin-top:14px">
+      <label class="btn primary" style="margin:0;color:#000;width:100%">Escolher foto do computador / celular<input type="file" id="phFile" accept="image/*" hidden></label>
+      <div><label>ou cole o link de uma imagem</label><input id="phUrl" placeholder="https://…" value="${esc(foto.startsWith('data:')?'':foto)}"></div>
+      ${FOTOS[p.nome]?'<button class="btn sm" id="phDef" style="justify-self:start">Voltar para a foto padrão</button>':''}
+    </div>
+    <div class="actions"><button class="btn" id="phCancel">Cancelar</button><button class="btn primary" id="phSave">Salvar foto</button></div>`,(m,close)=>{
+    const show=()=>$('#phImg',m).src=foto||FOTOS[p.nome]||PHONE_SVG;
+    $('#phFile',m).onchange=async e=>{const f=e.target.files[0];if(!f)return;try{foto=await readPhoto(f);$('#phUrl',m).value='';show()}catch(_){toast('Não foi possível ler a imagem')}};
+    $('#phUrl',m).oninput=e=>{foto=e.target.value.trim();show()};
+    $('#phDef',m)&&($('#phDef',m).onclick=()=>{foto='';$('#phUrl',m).value='';show()});
+    $('#phCancel',m).onclick=close;
+    $('#phSave',m).onclick=()=>{updateProd(p.id,{foto});close();if(view==='precificacao')renderPrecificacao();toast('Foto atualizada — já aparece no Catálogo')};
+  });
 }
 function prodModal(p){
   const editing=!!p.id;
@@ -1614,12 +1667,7 @@ if(!store.get('seeded',false)){
     {id:uid(),cliente:'Juliana Lima',tel:'(11) 97777-2222',servico:'Troca / Avaliação de aparelho',data:t,hora:'11:30',dur:30,func:'Milene',status:'agendado',obs:''},
     {id:uid(),cliente:'Rafael Dias',tel:'',servico:'Película / Capinha / Acessórios',data:t,hora:'15:00',dur:30,func:'Fernando',status:'agendado',obs:''},
   ]);
-  store.set('comissoes',[
-    {id:uid(),func:'Fernando',data:mo+'-03',produto:'iPhone 15 Pro 256GB',cliente:'Marcos Paulo',obs:'',valor:15000},
-    {id:uid(),func:'Fernando',data:mo+'-10',produto:'iPhone 16 128GB',cliente:'Ana Clara',obs:'',valor:12000},
-    {id:uid(),func:'Milene',data:mo+'-05',produto:'iPhone 14 128GB',cliente:'Pedro Henrique',obs:'',valor:9000},
-    {id:uid(),func:'Milene',data:mo+'-12',produto:'iPhone 16 Pro Max 512GB',cliente:'Larissa Mendes',obs:'',valor:22000},
-  ]);
+  store.set('comissoes',[]); // comissões começam zeradas
   store.set('seeded',true);
 }
 /* Catálogo v2: iPhones com os preços oficiais da AJP (Pix e 12x sem juros).
@@ -1643,6 +1691,19 @@ if(store.get('catalogoV',0)<2){
     A('Carregador 20W USB-C','Acessórios',14990),A('Cabo USB-C 1m','Acessórios',7990),A('Fone de ouvido Bluetooth','Acessórios',19990),
   ];
   store.set('catalogo',[...iphones,...outros]);store.set('catalogoV',2);
+}
+/* Zeragem única (dez/2026): apaga as comissões e as vendas de teste em cada aparelho
+   na primeira vez que ele abre esta versão. Agenda, catálogo, cotações e PINs ficam como estão. */
+if(store.get('zeragemV',0)<1){
+  store.set('comissoes',[]);
+  store.set('vendas',[]);
+  const rasc=store.get('rascunhos',[]);
+  const ag=store.get('agenda',[]);
+  ag.forEach(a=>{if(a.status==='em_atendimento'&&rasc.some(d=>d.agendaId===a.id))a.status='agendado'});
+  store.set('agenda',ag);
+  store.set('rascunhos',[]);
+  try{Object.keys(localStorage).filter(k=>k.startsWith('ajp_vendaAtual_')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  store.set('zeragemV',1);
 }
 /* Remove a chave de rascunho atual da v0.1 (agora é por usuário) */
 try{localStorage.removeItem('ajp_vendaAtual');localStorage.removeItem('ajp_view')}catch(e){}
