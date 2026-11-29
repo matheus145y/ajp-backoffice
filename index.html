@@ -1441,7 +1441,7 @@ function cotErrors(c,r){
 function cotMsg(c,r){
   const novo=iph(label(r.p));
   const usado=iph([c.tModelo.trim(),c.tCap].filter(Boolean).join(' '));
-  const parcLinha=r.j.resto?`1ª de ${brl(r.j.parc+r.j.resto)} + ${MAXP-1}x de ${brl(r.j.parc)}`:`${MAXP}x de ${brl(r.j.parc)}`;
+  const parcLinha=`${MAXP}x de ${brl(Math.round(r.cartao/MAXP))}`; // valor da parcela arredondado ao centavo
   return [
     '✨ UPGRADE EXCLUSIVO | AJP PHONE.','',
     'Chegou o momento de elevar sua experiência para a nova geração. 📱','',
@@ -1540,7 +1540,7 @@ function renderCotSum(){
     ${r.p&&c.desconto?`<div class="sum-line minus"><span>− Desconto adicional</span><b>− ${brl(c.desconto)}</b></div>`:''}
     <div class="total"><small>Cliente paga no Pix</small><div class="val ${r.p&&r.pix<0?'bad':''}">${r.p?brl(r.pix):'—'}</div></div>
     ${r.p&&r.pix>0?`<div class="sum-line" style="margin-top:12px"><span>No cartão em até ${MAXP}x (taxa ${taxaTxt(r.j.rate)})</span><b>${brl(r.cartao)}</b></div>
-      <div class="sum-line sub" style="padding-top:6px"><span>${r.j.resto?`1ª de ${brl(r.j.parc+r.j.resto)} + ${MAXP-1}x de ${brl(r.j.parc)}`:`${MAXP}x de ${brl(r.j.parc)}`}</span><span></span></div>`:''}
+      <div class="sum-line sub" style="padding-top:6px"><span>${MAXP}x de ${brl(Math.round(r.cartao/MAXP))}</span><span></span></div>`:''}
     ${errs.length&&(r.p||c.tModelo||c.tValor)?`<div class="warn">${errs.map(e=>'• '+e).join('<br>')}</div>`:''}
     <button class="btn" id="cCopy" ${ok?'':'disabled'}>Confirmar e copiar mensagem</button>
     <button class="btn ghost" id="cWa" ${ok?'':'disabled'}>Abrir no WhatsApp${c.tel.replace(/\D/g,'').length>=10?'':' (sem número)'}</button>
