@@ -8,6 +8,7 @@ Protótipo em uma única página (`index.html`), sem instalação: basta abrir o
 | Módulo | O que faz |
 |---|---|
 | **Agenda** | Agenda do dia por funcionário (Fernando e Milene). Agendar, editar, marcar Atendido/Faltou e **Iniciar atendimento**, que abre a venda com os dados do cliente. |
+| **Cotação** | Proposta de upgrade: aparelho do cliente (modelo, capacidade, caixa, bateria, valor da troca) + iPhone novo do catálogo. Gera a mensagem "Upgrade Exclusivo" pronta para copiar ou abrir no WhatsApp, guarda o histórico e converte em venda quando o cliente aceita. |
 | **Vendas** | Monta a venda com produtos do catálogo, troca do aparelho usado, descontos (R$ ou %) e parcelamento no cartão com as taxas da maquininha. Salva rascunho automaticamente. |
 | **Catálogo** | Vitrine com foto, preço Pix e 12x sem juros. Botão para copiar o texto pronto para o WhatsApp. |
 | **Precificação** | Altera preços, cadastra, edita, inativa e exclui produtos. O Catálogo e as Vendas atualizam na hora. |
