@@ -92,7 +92,7 @@ main{padding:28px 32px 60px;min-width:0}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
 .stat small{color:var(--muted);font-size:12px}
 .stat b{display:block;font-size:22px;font-weight:800;margin-top:4px}
-.sched{display:grid;grid-template-columns:70px 1fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative}
+.sched{display:grid;grid-template-columns:70px 1fr;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative}
 .sched .colh{position:sticky;top:0;background:#000;padding:14px;font-weight:700;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;z-index:3}
 .sched .colh .av{width:28px;height:28px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:12px;font-weight:800}
 .sched .colh small{color:var(--muted);font-weight:500;margin-left:auto;font-size:12px}
@@ -313,7 +313,7 @@ table.prec tr.off td:nth-last-child(-n+2){opacity:1}
   .grid2,.grid3,.emp-cards{grid-template-columns:1fr}
   .disc{grid-template-columns:1fr 80px;}
   .disc input.dv{grid-column:1}
-  .sched{grid-template-columns:52px 1fr 1fr}
+  .sched{grid-template-columns:52px 1fr}
   .now-line{left:52px}
   .who{grid-template-columns:1fr;width:100%;max-width:320px}
   .who button{flex-direction:row;padding:16px}
@@ -390,7 +390,32 @@ table.acc input.pp.saved{border-color:var(--green);box-shadow:0 0 0 2px var(--gr
 .pay-sum{margin-top:8px;display:grid;gap:4px}
 .pay-sum div{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#333}
 .pay-sum b{font-variant-numeric:tabular-nums}
-.com-hint{margin-top:12px;padding:10px 12px;border-radius:10px;background:#eefaf1;color:#146c2e;font-size:12px}
+/* ===== COMPATIBILIDADE / SUGESTÕES ===== */
+.compat-tag{font-size:11px;color:var(--muted);margin-top:2px}
+.compat-tag.warn{color:var(--amber)}
+.f-compat{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.f-compat.err{border-color:var(--red)}
+.f-compat.err .hint{color:var(--red)}
+.f-compat label{margin:0}
+.f-compat .pick button{font-size:12px;padding:9px 6px}
+.mod-grid{display:grid;gap:6px;max-height:260px;overflow:auto}
+.mod-line{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.mod-line button{border:1px solid var(--line2);border-radius:8px;padding:5px 9px;font-size:12px;color:var(--muted)}
+.mod-line .ml{font-weight:700;color:var(--text);min-width:72px}
+.mod-line button.on{background:#fff;color:#000;border-color:#fff}
+.sug{margin-top:16px;padding:14px;border:1px dashed var(--line2);border-radius:12px;background:rgba(255,255,255,.02)}
+.sug-h{font-weight:800;font-size:14px;margin-bottom:6px}
+.sug-sec{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin:10px 0 6px}
+.sug-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.sug-b{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel2);font-size:12.5px;transition:.12s}
+.sug-b:hover{border-color:#fff}
+.sug-b em{font-style:normal;color:var(--muted)}
+.sug-b b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sug-b::before{content:"+";font-weight:800;color:var(--green);margin-right:-2px}
+.sug-empty{font-size:12px;color:var(--dim)}
+.sug-all{margin-top:10px}
+.sug-all summary{cursor:pointer;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:6px}
+.sug-all[open] summary{color:var(--text)}
 .com-box{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:12px;display:grid;gap:6px}
 .com-box label{margin:0}
 .com-box small{color:var(--muted);font-size:12px;line-height:1.5}
@@ -584,12 +609,7 @@ table.acc input.pp.saved{border-color:var(--green);box-shadow:0 0 0 2px var(--gr
   <div class="lg">AJP</div>
   <div class="wel"><h2>Bem-vinda, Milene! ✨</h2><p id="wDate"></p></div>
   <blockquote class="frase"><p id="wFrase"></p><cite id="wRef"></cite></blockquote>
-  <div id="pinArea" class="pin-area">
-    <p id="pinMsg"></p>
-    <input id="pinIn" class="pin-in" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN">
-    <p id="pinErr"></p>
-  </div>
-  <button class="btn primary hidden" id="wGo">Começar o dia →</button>
+  <button class="btn primary" id="wGo">Começar o dia →</button>
 </div>
 
 <div class="app">
@@ -623,7 +643,7 @@ table.acc input.pp.saved{border-color:var(--green);box-shadow:0 0 0 2px var(--gr
       Comissões
     </button>
     <div class="me" id="me"></div>
-    <div class="foot">Uso interno — AJP Phone · v0.5</div>
+    <div class="foot">Uso interno — AJP Phone · v0.6</div>
   </aside>
   <header class="mtop"><div class="logo">AJP</div><div class="mt-title" id="mtTitle">AJP Phone</div><div class="mt-user" id="mtUser"></div></header>
   <main id="main"></main>
@@ -631,7 +651,7 @@ table.acc input.pp.saved{border-color:var(--green);box-shadow:0 0 0 2px var(--gr
 
 <script>
 /* ================= UTIL ================= */
-const EMPS = ['Fernando','Milene'];
+const EMPS = ['Milene'];
 const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
 const uid = ()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -673,11 +693,10 @@ function moneyInput(el,onChange){
 const initials = n=>n.slice(0,1).toUpperCase();
 /* ================= USUÁRIO / LOGIN ================= */
 /* Acesso único: Milene, com acesso master a tudo. A sessão fica no sessionStorage (por aba). */
+/* App de uso exclusivo da Milene: entra direto, sem senha. */
 const USUARIO='Milene';
-let USER = sess.get('user'); // {nome, admin}
-if(USER&&USER.nome!==USUARIO)USER=null; // sessões antigas (ex.: Fernando)
-if(USER)USER.admin=true;
-const isAdmin = ()=>USER&&USER.admin;
+const USER={nome:USUARIO,admin:true};
+const isAdmin = ()=>true;
 
 /* Frase do dia (muda todo dia): salmos/versículos e frases de motivação */
 const FRASES=[
@@ -717,63 +736,26 @@ function fraseDoDia(){
   return FRASES[(dia+d.getFullYear()*7)%FRASES.length];
 }
 
-/* Tela de boas-vindas: aparece depois da animação da logo, sempre que o app abre */
+/* Tela de boas-vindas: aparece depois da animação da logo, sempre que o app abre (sem senha) */
 let welcomeT;
 function showWelcome(atBoot){
   const w=$('#login'), f=fraseDoDia();
   $('#wDate').textContent=cap(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}));
   $('#wFrase').textContent=f.t;
   $('#wRef').textContent=f.r?'— '+f.r:'';
-  const logged=!!USER;
-  $('#pinArea').classList.toggle('hidden',logged);
-  $('#wGo').classList.toggle('hidden',!logged);
   w.classList.remove('hidden','out');
   clearTimeout(welcomeT);
-  if(logged){
-    $('#wGo').onclick=hideWelcome;
-    welcomeT=setTimeout(hideWelcome,(atBoot?3200:0)+4500); // some sozinha depois de alguns segundos
-  }else setupPin(atBoot?3300:50);
+  $('#wGo').onclick=hideWelcome;
+  welcomeT=setTimeout(hideWelcome,(atBoot?3200:0)+5000); // some sozinha depois de alguns segundos
 }
 function hideWelcome(){
   clearTimeout(welcomeT);
   const w=$('#login');if(w.classList.contains('hidden'))return;
   w.classList.add('out');setTimeout(()=>{w.classList.add('hidden');w.classList.remove('out')},450);
 }
-function setupPin(focusDelay){
-  const pins=store.get('pins',{});
-  const novo=!pins[USUARIO];
-  let first=null;
-  const inp=$('#pinIn'),msg=$('#pinMsg'),err=$('#pinErr');
-  msg.textContent=novo?'Primeiro acesso: crie um PIN de 4 dígitos':'Digite seu PIN para entrar';
-  inp.value='';err.textContent='';
-  setTimeout(()=>inp.focus(),focusDelay||0);
-  inp.oninput=()=>{
-    inp.value=inp.value.replace(/\D/g,'').slice(0,4);
-    if(inp.value.length<4)return;
-    const v=inp.value;
-    if(novo){
-      if(first===null){first=v;inp.value='';msg.textContent='Confirme o PIN';err.textContent='';return}
-      if(v!==first){first=null;inp.value='';msg.textContent='Crie um PIN de 4 dígitos';err.textContent='Os PINs não conferem. Tente de novo.';return}
-      pins[USUARIO]=v;store.set('pins',pins);
-    }else if(pins[USUARIO]!==v){inp.value='';err.textContent='PIN incorreto';$('#pinArea').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:200});return}
-    login();
-  };
-}
-function login(){
-  USER={nome:USUARIO,admin:true};sess.set('user',USER);
-  hideWelcome();
-  cur=null;cot=null;
-  renderMe();updateBadge();go(store.get('view_'+USUARIO,'agenda'));
-}
-function logout(){
-  if(cur)saveDraft(true);
-  USER=null;sess.set('user',null);cur=null;cot=null;$('#main').innerHTML='';showWelcome(false);
-}
 function renderMe(){
-  $('#me').innerHTML=`<span class="av">${initials(USER.nome)}</span><div><b>${esc(USER.nome)}</b><small>Acesso master</small></div><button id="logout" title="Bloquear (pede o PIN de novo)">Sair</button>`;
-  $('#logout').onclick=logout;
-  $('#mtUser').innerHTML=`<span class="av">${initials(USER.nome)}</span><button id="logout2">Sair</button>`;
-  $('#logout2').onclick=logout;
+  $('#me').innerHTML=`<span class="av">${initials(USER.nome)}</span><div><b>${esc(USER.nome)}</b><small>AJP Phone</small></div>`;
+  $('#mtUser').innerHTML=`<span class="av">${initials(USER.nome)}</span>`;
 }
 
 /* ================= INTRO ================= */
@@ -829,7 +811,7 @@ function renderAgenda(){
   const appts=day.map(a=>{
     const start=toMin(a.hora);
     const r=Math.round((start-OPEN)/STEP)+2;const span=Math.max(1,Math.round(a.dur/STEP));
-    const ci=EMPS.indexOf(a.func)+2;
+    const ci=Math.max(0,EMPS.indexOf(a.func))+2;
     const end=start+a.dur;
     const cls={atendido:'done',faltou:'noshow',em_atendimento:'live'}[a.status]||'';
     return `<div class="appt ${cls}" data-id="${a.id}" style="grid-row:${r}/span ${span};grid-column:${ci}" title="${STATUS[a.status]}">
@@ -850,20 +832,20 @@ function renderAgenda(){
   </div>
   <div class="stats">
     <div class="stat"><small>Agendamentos no dia</small><b>${day.length}</b></div>
-    <div class="stat"><small>Fernando</small><b>${cnt(a=>a.func==='Fernando')}</b></div>
-    <div class="stat"><small>Milene</small><b>${cnt(a=>a.func==='Milene')}</b></div>
+    <div class="stat"><small>A atender</small><b>${cnt(a=>a.status==='agendado')}</b></div>
+    <div class="stat"><small>Em atendimento</small><b>${cnt(a=>a.status==='em_atendimento')}</b></div>
     <div class="stat"><small>Atendidos / Faltas</small><b><span class="pos">${cnt(a=>a.status==='atendido')}</span> / <span class="neg">${cnt(a=>a.status==='faltou')}</span></b></div>
   </div>
   <div class="sched" style="grid-template-rows:auto repeat(${nSlots},52px)">
     <div class="colh" style="grid-column:1"></div>
-    ${EMPS.map((e,i)=>`<div class="colh ${e===USER.nome?'mine':''}" style="grid-column:${i+2}"><span class="av">${initials(e)}</span>${e}${e===USER.nome?' (você)':''}<small>${cnt(a=>a.func===e)} no dia</small></div>`).join('')}
+    ${EMPS.map((e,i)=>`<div class="colh" style="grid-column:${i+2}"><span class="av">${initials(e)}</span>Agenda de ${e}<small>${cnt(a=>a.func===e)} no dia</small></div>`).join('')}
     ${rows}${appts}${nowLine}
   </div>`;
   const shift=n=>{const x=parseISO(agDate);x.setDate(x.getDate()+n);agDate=isoDate(x);renderAgenda()};
   $('#prev').onclick=()=>shift(-1);$('#next').onclick=()=>shift(1);
   $('#today').onclick=()=>{agDate=today;renderAgenda()};
   $('#pickDate').onchange=e=>{if(e.target.value){agDate=e.target.value;renderAgenda()}};
-  $('#newAppt').onclick=()=>apptModal({data:agDate,func:USER.admin?EMPS[0]:USER.nome});
+  $('#newAppt').onclick=()=>apptModal({data:agDate,func:EMPS[0]});
   $$('.slot').forEach(s=>s.onclick=()=>apptModal({data:agDate,hora:s.dataset.hora,func:s.dataset.emp}));
   $$('.appt').forEach(a=>a.onclick=()=>apptModal(list.find(x=>x.id===a.dataset.id)));
 }
@@ -873,7 +855,7 @@ function horaOptions(sel){
 }
 function apptModal(a){
   const editing=!!a.id;
-  const st={func:a.func||EMPS[0],status:a.status||'agendado'};
+  const st={func:EMPS.includes(a.func)?a.func:EMPS[0],status:a.status||'agendado'};
   const hasDraft=editing&&drafts().some(d=>d.agendaId===a.id);
   const canStart=editing&&a.status!=='atendido'&&a.status!=='faltou';
   const durLabel=d=>d<60?d+' min':(d%60?Math.floor(d/60)+'h'+pad(d%60):d/60+'h');
@@ -891,7 +873,7 @@ function apptModal(a){
         <div><label>Horário</label><select id="fHora">${horaOptions(a.hora||'09:00')}</select></div>
         <div><label>Duração</label><select id="fDur">${[30,60,90,120].map(d=>`<option value="${d}" ${d===(a.dur||30)?'selected':''}>${durLabel(d)}</option>`).join('')}</select></div>
       </div>
-      <div><label>Quem vai atender</label><div class="pick" id="fFunc">${EMPS.map(e=>`<button type="button" data-v="${e}" class="${e===st.func?'on':''}">${e}</button>`).join('')}</div></div>
+      <div class="${EMPS.length>1?'':'hidden'}"><label>Quem vai atender</label><div class="pick" id="fFunc">${EMPS.map(e=>`<button type="button" data-v="${e}" class="${e===st.func?'on':''}">${e}</button>`).join('')}</div></div>
       ${editing?`<div><label>Status</label><div class="status-pick" id="fSt">
         ${Object.entries(STATUS).map(([k,v])=>`<button data-s="${k}">${v}</button>`).join('')}</div></div>`:''}
       <div><label>Observações</label><textarea id="fObs" rows="2" placeholder="Ex.: interessado no iPhone 16 Pro, trará o 12 na troca">${esc(a.obs)}</textarea></div>
@@ -1003,13 +985,13 @@ function renderComissoes(){
 
 function comModal(pre={}){
   const editing=!!pre.id;
-  const st={func:pre.func||comEmp,tipo:(pre.valor||0)<0?'debito':'credito'};
+  const st={func:EMPS.includes(pre.func)?pre.func:EMPS[0],tipo:(pre.valor||0)<0?'debito':'credito'};
   const today=isoDate(new Date());
   const defDate=today.slice(0,7)===comMonth?today:comMonth+'-01';
   modal(`
     <h2>${editing?'Editar comissão':'Adicionar comissão'}</h2>
     <div class="fields">
-      <div><label>Funcionário</label><div class="pick" id="cFunc">${EMPS.map(e=>`<button data-v="${e}" class="${e===st.func?'on':''}">${e}</button>`).join('')}</div></div>
+      <div class="${EMPS.length>1?'':'hidden'}"><label>Funcionário</label><div class="pick" id="cFunc">${EMPS.map(e=>`<button data-v="${e}" class="${e===st.func?'on':''}">${e}</button>`).join('')}</div></div>
       <div><label>Tipo</label><div class="pick" id="cTipo"><button data-v="credito" class="${st.tipo==='credito'?'on':''}">+ Crédito (comissão)</button><button data-v="debito" class="${st.tipo==='debito'?'on':''}">− Débito (estorno/adiant.)</button></div></div>
       <div class="grid2">
         <div><label>Data</label><input type="date" id="cData" value="${pre.data||defDate}"></div>
@@ -1052,6 +1034,49 @@ const xonePrecos=()=>{const p=store.get('xonePrecos',{});XONE_LINHAS.forEach(l=>
 const gruposDe=list=>[...GRUPOS,...[...new Set(list.filter(p=>p.cat==='Acessórios'&&p.grupo&&!GRUPOS.includes(p.grupo)).map(p=>p.grupo))],
   ...(list.some(p=>p.cat==='Acessórios'&&!p.grupo)?['']:[])];
 const grupoNome=g=>g||'Outros acessórios';
+/* ===== Compatibilidade com iPhones (para as sugestões na venda) =====
+   p.compat: 'na' = não se aplica a iPhones · 'all' = todos os iPhones · [modelos] = modelos específicos.
+   Itens de linha do X-One (ex.: Linha 15) servem para todos os modelos da linha, salvo indicação. */
+const IPHONE_LINHAS={
+  11:['iPhone 11','iPhone 11 Pro','iPhone 11 Pro Max'],
+  12:['iPhone 12 mini','iPhone 12','iPhone 12 Pro','iPhone 12 Pro Max'],
+  13:['iPhone 13 mini','iPhone 13','iPhone 13 Pro','iPhone 13 Pro Max'],
+  14:['iPhone 14','iPhone 14 Plus','iPhone 14 Pro','iPhone 14 Pro Max'],
+  15:['iPhone 15','iPhone 15 Plus','iPhone 15 Pro','iPhone 15 Pro Max'],
+  16:['iPhone 16e','iPhone 16','iPhone 16 Plus','iPhone 16 Pro','iPhone 16 Pro Max'],
+  17:['iPhone 17','iPhone Air','iPhone 17 Pro','iPhone 17 Pro Max'],
+  18:['iPhone 18','iPhone 18 Pro','iPhone 18 Pro Max'],
+};
+const TODOS_MODELOS=Object.values(IPHONE_LINHAS).flat();
+const modelosDasLinhas=(...ns)=>ns.flatMap(n=>IPHONE_LINHAS[n]||[]);
+function compatDe(p){
+  if(p.compat==='na'||p.compat==='all')return p.compat;
+  if(Array.isArray(p.compat)&&p.compat.length)return p.compat;
+  if(p.sub){const n=+String(p.sub).replace(/\D/g,'');if(IPHONE_LINHAS[n])return IPHONE_LINHAS[n]}
+  return null; // não indicado
+}
+/* Modelo "oficial" a partir de um nome livre (ex.: "iPhone 17 Pro Max 256GB" → "iPhone 17 Pro Max") */
+function modeloDoNome(nome){
+  const n=(nome||'').toLowerCase().trim();
+  return [...TODOS_MODELOS].sort((a,b)=>b.length-a.length).find(m=>n===m.toLowerCase()||n.startsWith(m.toLowerCase()+' '))||null;
+}
+function serveParaModelo(p,modelo){
+  const c=compatDe(p);
+  return c==='all'||(Array.isArray(c)&&c.includes(modelo));
+}
+function compatTxt(p){
+  const c=compatDe(p);
+  if(c==='na')return 'Não se aplica a iPhones';
+  if(c==='all')return 'Todos os iPhones';
+  if(!c)return '⚠ Compatibilidade não indicada';
+  const partes=[];
+  Object.entries(IPHONE_LINHAS).forEach(([n,ms])=>{
+    const sel=ms.filter(m=>c.includes(m));
+    if(!sel.length)return;
+    partes.push(sel.length===ms.length?`linha ${n} (todos)`:sel.map(m=>m.replace('iPhone ','')).join(', '));
+  });
+  return 'iPhone '+partes.join(' · ');
+}
 /* Fotos reais do Wikimedia Commons (licenças livres — créditos no rodapé do Catálogo). Trocar pelo lápis na Precificação. */
 const WM='https://upload.wikimedia.org/wikipedia/commons/thumb/';
 const FOTOS={
@@ -1189,7 +1214,7 @@ function renderPrecificacao(){
     const show=c=>precCat==='Todos'||precCat===c;
     const iph=list.filter(p=>p.cat==='iPhone'&&matchQ(p,q)), out=list.filter(p=>p.cat==='Outros'&&matchQ(p,q));
     const accRow=p=>`<tr data-id="${p.id}" class="${p.ativo?'':'off'}">
-        <td><b>${esc(p.nome)}</b>${p.tier?`<div class="tier-note">${TIERS[p.tier]}</div>`:''}</td>
+        <td><b>${esc(p.nome)}</b>${p.tier?`<div class="tier-note">${TIERS[p.tier]}</div>`:''}<div class="compat-tag ${compatDe(p)?'':'warn'}">${esc(compatTxt(p))}</div></td>
         <td class="money" style="width:150px">${p.tier?`<span class="tier-v">${p.valor?brl(p.valor):'—'}</span>`:`<input class="pp" data-f="valor" placeholder="definir preço">`}</td>
         <td style="width:64px;text-align:center"><button class="mini-sw ${p.ativo?'on':''}" title="${p.ativo?'Ativo — clique para inativar':'Inativo — clique para ativar'}"></button></td>
         <td style="width:80px;white-space:nowrap;text-align:right"><button class="del ed" title="Editar">✎</button> <button class="del rm" title="Excluir">✕</button></td></tr>`;
@@ -1328,6 +1353,15 @@ function prodModal(p){
       </div>
       <div class="f-tier tier-box">Preço definido pela <b>${esc(p.sub||'linha')}</b> (${p.tier?TIERS[p.tier]:''}). Para alterar, use “Editar valores” da linha.</div>
       <div id="pfOff" style="color:var(--muted);font-size:12px;margin-top:-6px"></div>
+      <div class="f-compat" id="pfCompatBox">
+        <label>Serve para quais iPhones? *</label>
+        <div class="pick" id="pfCompatTipo" style="grid-template-columns:repeat(3,1fr)">
+          <button data-v="sel">Modelos específicos</button><button data-v="all">Todos os iPhones</button><button data-v="na">Não se aplica a iPhones</button></div>
+        <div id="pfModelos" class="mod-grid">
+          ${Object.entries(IPHONE_LINHAS).map(([n,ms])=>`<div class="mod-line"><button class="ml" data-l="${n}" title="Marcar a linha toda">Linha ${n}</button>${ms.map(mo=>`<button class="mm" data-m="${mo}">${mo.replace('iPhone ','')}</button>`).join('')}</div>`).join('')}
+        </div>
+        <small class="hint" id="pfCompatHint">Usado para sugerir este produto na venda quando o cliente leva um desses iPhones.</small>
+      </div>
       <label style="display:flex;align-items:center;gap:10px;margin:0;color:var(--text);font-size:13px;cursor:pointer"><input type="checkbox" id="pfAtivo" style="width:auto" ${p.ativo!==false?'checked':''}> Ativo (aparece no catálogo e na venda)</label>
     </div>
     <div class="actions"><button class="btn" id="pfCancel">Cancelar</button><button class="btn primary" id="pfSave">${editing?'Salvar':'Cadastrar'}</button></div>`,(m,close)=>{
@@ -1339,7 +1373,23 @@ function prodModal(p){
       $$('.f-price',m).forEach(e=>e.classList.toggle('hidden',!!p.tier));
       $$('.f-tier',m).forEach(e=>e.classList.toggle('hidden',!p.tier));
       $('#pfValLbl',m).textContent=cat==='iPhone'?'Preço Pix / à vista *':'Preço *';
+      $('#pfCompatBox',m).classList.toggle('hidden',cat==='iPhone');
     };
+    /* Compatibilidade: tipo + modelos marcados */
+    const c0=compatDe(p);
+    let cTipo=Array.isArray(c0)?'sel':(c0||'');
+    const sel=new Set(Array.isArray(c0)?c0:[]);
+    const paintCompat=()=>{
+      $$('#pfCompatTipo button',m).forEach(b=>b.classList.toggle('on',b.dataset.v===cTipo));
+      $('#pfModelos',m).classList.toggle('hidden',cTipo!=='sel');
+      $$('#pfModelos .mm',m).forEach(b=>b.classList.toggle('on',sel.has(b.dataset.m)));
+      $$('#pfModelos .ml',m).forEach(b=>b.classList.toggle('on',IPHONE_LINHAS[b.dataset.l].every(x=>sel.has(x))));
+      $('#pfCompatBox',m).classList.remove('err');
+    };
+    $$('#pfCompatTipo button',m).forEach(b=>b.onclick=()=>{cTipo=b.dataset.v;paintCompat()});
+    $$('#pfModelos .mm',m).forEach(b=>b.onclick=()=>{const k=b.dataset.m;sel.has(k)?sel.delete(k):sel.add(k);paintCompat()});
+    $$('#pfModelos .ml',m).forEach(b=>b.onclick=()=>{const ms=IPHONE_LINHAS[b.dataset.l];const all=ms.every(x=>sel.has(x));ms.forEach(x=>all?sel.delete(x):sel.add(x));paintCompat()});
+    paintCompat();
     $$('#pfCat button',m).forEach(b=>b.onclick=()=>{cat=b.dataset.v;$$('#pfCat button',m).forEach(x=>x.classList.toggle('on',x===b));sync()});
     $('#pfGrupo',m).oninput=sync;
     sync();
@@ -1356,11 +1406,16 @@ function prodModal(p){
       const nome=$('#pfNome',m).value.trim(), valor=+$('#pfVal',m).dataset.cents||0;
       if(!nome){$('#pfNome',m).style.borderColor='var(--red)';return}
       if(!valor&&!p.tier&&cat==='iPhone'){$('#pfVal',m).style.borderColor='var(--red)';return}
+      if(cat!=='iPhone'&&(!cTipo||(cTipo==='sel'&&!sel.size))){
+        $('#pfCompatBox',m).classList.add('err');
+        $('#pfCompatHint',m).textContent=cTipo==='sel'?'Marque ao menos um modelo de iPhone.':'Indique para quais iPhones serve — ou "Não se aplica a iPhones".';
+        $('#pfCompatBox',m).scrollIntoView({block:'center',behavior:'smooth'});return}
       const grupo=cat==='Acessórios'?$('#pfGrupo',m).value.trim():'';
       const rec={nome,cat,ativo:$('#pfAtivo',m).checked,
         variante:cat==='iPhone'?$('#pfVar',m).value.trim():'',condicao:cat==='iPhone'?$('#pfCond',m).value.trim():'',cores:cat==='iPhone'?$('#pfCores',m).value.trim():'',
         valorCartao:cat==='iPhone'?(+$('#pfCart',m).dataset.cents||0):0,foto:cat==='iPhone'?foto:p.foto||'',
-        grupo,sub:grupo==='X-One'?$('#pfSub',m).value:'',tier:grupo==='X-One'&&p.tier&&$('#pfSub',m).value?p.tier:''};
+        grupo,sub:grupo==='X-One'?$('#pfSub',m).value:'',tier:grupo==='X-One'&&p.tier&&$('#pfSub',m).value?p.tier:'',
+        compat:cat==='iPhone'?'':(cTipo==='sel'?TODOS_MODELOS.filter(x=>sel.has(x)):cTipo)};
       if(!p.tier)rec.valor=valor;
       if(editing)updateProd(p.id,rec);else saveCatalog([...catalog(),{id:uid(),valor,...rec,atualizado:Date.now()}]);
       close();if(view==='precificacao')renderPrecificacao();toast(editing?'Produto atualizado':'Produto cadastrado');
@@ -1458,12 +1513,12 @@ function renderSaleForm(){
       </div>
       ${s.agendaId?`<div class="banner"><span style="font-size:18px">●</span><div><b>Atendimento da agenda</b> — ${esc(s.agendaInfo||'')}${s.obs?`<br><span style="color:var(--muted)">Obs.: ${esc(s.obs)}</span>`:''}</div></div>`:''}
       <div class="card">
-        <h3>Cliente e vendedor</h3>
+        <h3>Cliente</h3>
         <div class="grid2">
           <div><label>Cliente</label><input data-k="cliente" value="${esc(s.cliente)}" placeholder="Nome do cliente"></div>
           <div><label>Telefone</label><input data-k="tel" value="${esc(s.tel)}" placeholder="(00) 00000-0000"></div>
         </div>
-        <div style="margin-top:14px"><label>Vendedor</label><div class="pick" id="sVend">${EMPS.map(e=>`<button data-v="${e}" class="${e===s.vendedor?'on':''}">${e}</button>`).join('')}</div></div>
+        <div style="margin-top:14px" class="${EMPS.length>1?'':'hidden'}"><label>Vendedor</label><div class="pick" id="sVend">${EMPS.map(e=>`<button data-v="${e}" class="${e===s.vendedor?'on':''}">${e}</button>`).join('')}</div></div>
       </div>
       <div class="card">
         <div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">Produtos</h3>
@@ -1474,6 +1529,7 @@ function renderSaleForm(){
         <div class="prod-grid" id="prodGrid"></div>
         <div class="items-h" id="itemsH"><span>Item na venda</span><span>Qtd.</span><span>Valor unit.</span><span style="text-align:right">Total</span><span></span></div>
         <div class="items" id="itemList"></div>
+        <div id="sugBox"></div>
       </div>
       <div class="card">
         <h3>Troca</h3>
@@ -1582,6 +1638,33 @@ function renderItems(){
     $('.qp',row).onclick=()=>{it.qtd++;renderItems();changed()};
     $('.del',row).onclick=()=>{s.itens=s.itens.filter(x=>x.id!==it.id);renderItems();changed()};
   });
+  renderSug();
+}
+
+/* Sugestões: para cada iPhone da venda, mostra os acessórios cadastrados como compatíveis
+   (primeiro os específicos do modelo — capa, películas, kit —, depois os que servem para todos os iPhones) */
+function modeloDoItem(i){
+  if(i.cat!=='iPhone')return null;
+  const p=i.prodId&&catalog().find(x=>x.id===i.prodId);
+  return modeloDoNome(p?p.nome:i.nome);
+}
+function renderSug(){
+  const box=$('#sugBox');if(!box)return;
+  const s=cur;
+  const modelos=[...new Set(s.itens.map(modeloDoItem).filter(Boolean))];
+  if(!modelos.length){box.innerHTML='';return}
+  const naVenda=new Set(s.itens.map(i=>i.prodId).filter(Boolean));
+  const acc=accOrder(activeCatalog()).concat(activeCatalog().filter(p=>p.cat==='Outros'));
+  box.innerHTML=modelos.map(mo=>{
+    const esp=acc.filter(p=>Array.isArray(compatDe(p))&&compatDe(p).includes(mo)&&!naVenda.has(p.id));
+    const todos=acc.filter(p=>compatDe(p)==='all'&&!naVenda.has(p.id));
+    if(!esp.length&&!todos.length)return `<div class="sug"><div class="sug-h">✨ Sugestões para ${esc(mo)}</div><div class="sug-empty">Nenhum acessório cadastrado para este modelo. Indique a compatibilidade na Precificação.</div></div>`;
+    const btn=p=>`<button class="sug-b" data-id="${p.id}"><span>${esc(p.nome)}${p.sub&&!p.nome.includes(p.sub)?` <em>${esc(p.sub)}</em>`:''}</span><b>${p.valor?brl(p.valor):'sem preço'}</b></button>`;
+    return `<div class="sug"><div class="sug-h">✨ Sugestões para ${esc(mo)}</div>
+      ${esp.length?`<div class="sug-sec">Feitos para o ${esc(mo)}</div><div class="sug-grid">${esp.map(btn).join('')}</div>`:''}
+      ${todos.length?`<details class="sug-all"><summary>Servem para todos os iPhones (${todos.length})</summary><div class="sug-grid">${todos.map(btn).join('')}</div></details>`:''}</div>`;
+  }).join('');
+  $$('.sug-b',box).forEach(b=>b.onclick=()=>addProduct(catalog().find(p=>p.id===b.dataset.id)));
 }
 
 function renderDiscs(){
@@ -1658,7 +1741,7 @@ let lastTotal=null;
 function renderSummary(){
   const s=cur,{steps,total}=calc(s),sub=subtotal(s);
   const errs=saleErrors(s,total);
-  const totDesc=sub-total, pls=payLines(s,total), com=comissaoAuto(s);
+  const totDesc=sub-total, pls=payLines(s,total);
   $('#summary').innerHTML=`
     <h3>Resumo da venda</h3>
     ${s.itens.length?s.itens.map(i=>`<div class="sum-line"><span>${i.qtd>1?i.qtd+'× ':''}${esc(i.nome||'Produto')}${i.obs?`<em class="sum-obs">${esc(i.obs)}</em>`:''}</span><b>${brl(i.qtd*i.valor)}</b></div>`).join(''):'<div class="sum-line"><span>Nenhum produto</span><b>R$ 0,00</b></div>'}
@@ -1669,7 +1752,6 @@ function renderSummary(){
     <div class="pay-sum">${total>0?pls.map(l=>`<div><span>${esc(l.txt)}</span><b>${brl(l.valor)}</b></div>`).join(''):''}</div>
     ${pls.some(l=>l.forma===PARC)?'<div style="color:#666;font-size:12px;margin-top:6px">Passe no cartão o valor indicado; a maquininha calcula os juros das parcelas.</div>':''}
     <div style="color:#666;font-size:12px;margin-top:4px">${s.cliente?esc(s.cliente):''}${s.vendedor?(s.cliente?' · ':'')+esc(s.vendedor):''}</div></div>
-    ${com?`<div class="com-hint">Comissão automática (${COMISSAO_PCT}% sobre acessórios): <b>${brl(com)}</b></div>`:''}
     ${errs.length&&!isEmpty(s)?`<div class="warn">${errs.map(e=>'• '+e).join('<br>')}</div>`:''}
     <button class="btn" id="finish" ${errs.length?'disabled':''}>Finalizar venda</button>
     <button class="btn ghost" id="discard">Descartar rascunho</button>`;
@@ -1698,39 +1780,33 @@ function finishSale(){
   const s=cur,{steps,total}=calc(s),pls=payLines(s,total);
   const acc=accSubtotal(s), auto=comissaoAuto(s);
   const accItens=s.itens.filter(i=>i.cat==='Acessórios');
+  /* Esta tela pode estar virada para o cliente: a comissão NÃO aparece aqui.
+     Ela é lançada sozinha (7% sobre acessórios) e pode ser editada em Comissões. */
   modal(`
     <h2>Confirmar venda</h2>
     <div style="display:grid;gap:8px;font-variant-numeric:tabular-nums">
       <div class="row" style="justify-content:space-between"><span style="color:var(--muted)">Cliente</span><b>${esc(s.cliente||'—')}</b></div>
-      <div class="row" style="justify-content:space-between"><span style="color:var(--muted)">Vendedor</span><b>${esc(s.vendedor)}</b></div>
       <div style="border-top:1px solid var(--line);margin:4px 0"></div>
       ${s.itens.map(i=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span>${esc(itemTxt(i))}</span><b>${brl(i.qtd*i.valor)}</b></div>`).join('')}
       ${steps.map(st=>`<div class="row" style="justify-content:space-between"><span style="color:var(--muted)">− ${esc(st.label)}</span><b class="neg">− ${brl(st.v)}</b></div>`).join('')}
       <div class="row" style="justify-content:space-between;border-top:1px solid var(--line2);padding-top:12px;margin-top:6px"><span>Cliente paga</span><b style="font-size:24px">${brl(total)}</b></div>
       ${pls.map(l=>`<div class="row" style="justify-content:space-between"><span style="color:var(--muted)">${esc(l.txt)}</span><b>${brl(l.valor)}</b></div>`).join('')}
     </div>
-    <div class="com-box">
-      <label>Comissão de ${esc(s.vendedor)}</label>
-      <input id="fComV" data-cents="${auto}" placeholder="R$ 0,00">
-      <small>${acc?`Automática: ${COMISSAO_PCT}% sobre ${brl(acc)} em acessórios. iPhones não entram na comissão. Você pode alterar o valor; deixe vazio para não lançar.`:'Esta venda não tem acessórios, então não há comissão automática. Se quiser lançar alguma, digite o valor.'}</small>
-    </div>
     <div class="actions"><button class="btn" id="fBack">Voltar e revisar</button><button class="btn primary" id="fOk">Confirmar venda</button></div>`,(m,close)=>{
-    moneyInput($('#fComV',m));
     $('#fBack',m).onclick=close;
     $('#fOk',m).onclick=()=>{
       const data=isoDate(new Date());
-      const cv=+$('#fComV',m).dataset.cents||0;
-      if(cv){
+      if(auto){
         const c=store.get('comissoes',[]);
-        c.push({id:uid(),func:s.vendedor,data,produto:(accItens.length?accItens.map(itemTxt).join(', '):itensTxt(s)),cliente:s.cliente,vendaId:s.id,
-          obs:cv===auto&&acc?`Automática: ${COMISSAO_PCT}% sobre ${brl(acc)} em acessórios`:`Comissão ajustada na venda${acc?` (automática seria ${brl(auto)})`:''}`,valor:cv});
+        c.push({id:uid(),func:s.vendedor||EMPS[0],data,produto:accItens.map(itemTxt).join(', '),cliente:s.cliente,vendaId:s.id,
+          obs:`Automática: ${COMISSAO_PCT}% sobre ${brl(acc)} em acessórios`,valor:auto});
         store.set('comissoes',c);
       }
-      const v=store.get('vendas',[]);v.unshift({...s,total,subtotal:subtotal(s),pagamentoTxt:payTxt(s,total),pagamentos:pls,comissao:cv,finalizado:Date.now(),data});store.set('vendas',v);
+      const v=store.get('vendas',[]);v.unshift({...s,total,subtotal:subtotal(s),pagamentoTxt:payTxt(s,total),pagamentos:pls,finalizado:Date.now(),data});store.set('vendas',v);
       store.set('rascunhos',drafts().filter(d=>d.id!==s.id));
       if(s.agendaId)setApptStatus(s.agendaId,'atendido');
       cur=blankSale();setCurId(cur.id);updateBadge();close();renderVendas();
-      toast(`Venda finalizada ✓${cv?` — comissão de ${brl(cv)} lançada`:''}`);
+      toast('Venda finalizada ✓');
     };
   });
 }
@@ -1739,7 +1815,7 @@ function renderHist(hist){
   $('#saleBody').innerHTML=`<div class="card">${hist.length?`<table><thead><tr><th>Data</th><th>Cliente</th><th>Produtos</th><th>Pagamento</th><th class="money">Subtotal</th><th class="money">Abatimentos</th><th class="money">Cliente pagou</th></tr></thead><tbody>
     ${hist.map(v=>{const sub=v.subtotal??subtotal(v);return `<tr><td>${fmtDate(v.data)}</td><td>${esc(v.cliente||'—')}<div style="color:var(--dim);font-size:12px">${esc(v.vendedor)}</div></td><td>${esc(itensTxt(v)||'—')}${v.troca?`<div style="color:var(--dim);font-size:12px">Troca: ${esc(v.trocaModelo||'aparelho')} (${brl(v.trocaValor)})</div>`:''}</td>
     <td style="font-size:12px">${esc(v.pagamentoTxt||v.pagamento||'—')}</td>
-    <td class="money" style="font-weight:500">${brl(sub)}</td><td class="money neg" style="font-weight:500">− ${brl(sub-v.total)}</td><td class="money">${brl(v.total)}${v.comissao?`<div style="color:var(--green);font-size:12px;font-weight:500">comissão ${brl(v.comissao)}</div>`:''}</td></tr>`}).join('')}
+    <td class="money" style="font-weight:500">${brl(sub)}</td><td class="money neg" style="font-weight:500">− ${brl(sub-v.total)}</td><td class="money">${brl(v.total)}</td></tr>`}).join('')}
     </tbody></table>`:'<div class="empty">Nenhuma venda finalizada ainda.</div>'}</div>`;
 }
 
@@ -2013,6 +2089,32 @@ if(store.get('zeragemV',0)<1){
   store.set('rascunhos',[]);
   try{Object.keys(localStorage).filter(k=>k.startsWith('ajp_vendaAtual_')).forEach(k=>localStorage.removeItem(k))}catch(e){}
   store.set('zeragemV',1);
+}
+/* App só da Milene: tira o outro funcionário de todos os dados (uma vez por aparelho).
+   Agendamentos dele passam para a agenda da Milene; comissões dele são apagadas; o PIN deixa de existir. */
+if(store.get('soMileneV',0)<1){
+  const ag=store.get('agenda',[]);ag.forEach(a=>{if(a.func!==USUARIO)a.func=USUARIO});store.set('agenda',ag);
+  store.set('comissoes',store.get('comissoes',[]).filter(c=>c.func===USUARIO));
+  ['rascunhos','vendas','cotacoes'].forEach(k=>{const l=store.get(k,[]);l.forEach(x=>{if(x.vendedor&&x.vendedor!==USUARIO)x.vendedor=USUARIO});store.set(k,l)});
+  try{Object.keys(localStorage).filter(k=>/^ajp_(pins|user)$|^ajp_(view|vendaAtual|cotacaoAtual)_(?!Milene$)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  try{sessionStorage.removeItem('ajp_user')}catch(e){}
+  store.set('soMileneV',1);
+}
+/* Compatibilidade inicial dos acessórios já cadastrados (só preenche o que estiver vazio) */
+if(store.get('compatV',0)<1){
+  const L=modelosDasLinhas;
+  const regra=p=>{
+    if(p.cat!=='Acessórios'||p.compat||p.sub)return null;
+    const n=p.nome;
+    if(p.grupo==='MacBook e iPad'||/Apple Watch|MacBook|iPad|Pencil|Mouse|Hub|AirTag|Pulseira/i.test(n))return 'na';
+    if(n==='Capa linha 17/18')return L(17,18);
+    if(n==='Cabo Lightning')return L(11,12,13,14);
+    if(n==='Cabo USB-C')return L(15,16,17,18);
+    if(/^(Carregador|Cabo|Power bank|Fonte|Fone|Strap|Cordão|Aurora)/i.test(n))return 'all';
+    return null;
+  };
+  const l=store.get('catalogo',[]);l.forEach(p=>{const r=regra(p);if(r)p.compat=r});store.set('catalogo',l);
+  store.set('compatV',1);
 }
 try{localStorage.removeItem('ajp_vendaAtual');localStorage.removeItem('ajp_view');localStorage.removeItem('ajp_taxasParcelado')}catch(e){}
 
