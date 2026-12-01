@@ -2025,11 +2025,7 @@ function renderCotHist(hist){
 
 /* ================= DADOS INICIAIS ================= */
 if(!store.get('seeded',false)){
-  const t=isoDate(new Date());
-  store.set('agenda',[
-    {id:uid(),cliente:'Carlos Souza',tel:'(11) 98888-1111',servico:'Venda de iPhone',data:t,hora:'10:00',dur:60,func:'Milene',status:'agendado',obs:'Quer iPhone 16 Pro'},
-    {id:uid(),cliente:'Juliana Lima',tel:'(11) 97777-2222',servico:'Troca / Avaliação de aparelho',data:t,hora:'11:30',dur:30,func:'Milene',status:'agendado',obs:''},
-  ]);
+  store.set('agenda',[]);    // agenda começa vazia
   store.set('comissoes',[]); // comissões começam zeradas
   store.set('seeded',true);
 }
@@ -2099,6 +2095,16 @@ if(store.get('soMileneV',0)<1){
   try{Object.keys(localStorage).filter(k=>/^ajp_(pins|user)$|^ajp_(view|vendaAtual|cotacaoAtual)_(?!Milene$)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
   try{sessionStorage.removeItem('ajp_user')}catch(e){}
   store.set('soMileneV',1);
+}
+/* Limpeza única (dez/2026): apaga vendas finalizadas, comissões e agendamentos de teste
+   em cada aparelho na primeira vez que ele abre esta versão.
+   Catálogo, preços, cotações e rascunhos de venda ficam como estão. */
+if(store.get('limpezaV',0)<1){
+  store.set('vendas',[]);
+  store.set('comissoes',[]);
+  store.set('agenda',[]);
+  const r=store.get('rascunhos',[]);r.forEach(d=>{delete d.agendaId;delete d.agendaInfo});store.set('rascunhos',r); // sem vínculo com agendamentos apagados
+  store.set('limpezaV',1);
 }
 /* Compatibilidade inicial dos acessórios já cadastrados (só preenche o que estiver vazio) */
 if(store.get('compatV',0)<1){
